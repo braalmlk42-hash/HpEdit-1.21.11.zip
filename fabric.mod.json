@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "hovertotem",
   "version": "1.2.0",
-  "name": "Hover Totem",
+  "name": "HpEdit",
   "environment": "client",
   "mixins": ["hovertotem.mixins.json"],
   "depends": { "fabricloader": ">=0.19.0", "minecraft": "1.21.11", "java": ">=21" }

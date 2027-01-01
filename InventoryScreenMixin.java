@@ -26,8 +26,13 @@ public abstract class InventoryScreenMixin extends AbstractContainerScreen<Inven
     @Inject(method = "render", at = @At("TAIL"))
     private void hovertotem$move(GuiGraphics graphics, int mouseX, int mouseY, float delta, CallbackInfo ci) {
         if (minecraft == null || minecraft.player == null || minecraft.gameMode == null) return;
-        if (minecraft.player.getOffhandItem().is(Items.TOTEM_OF_UNDYING)) return;
         if (!menu.getCarried().isEmpty()) return;
+
+        // offhand first (button 40), then hotbar slot 6 (button 5, menu slot 41) if empty
+        int button;
+        if (!minecraft.player.getOffhandItem().is(Items.TOTEM_OF_UNDYING)) button = 40;
+        else if (menu.getSlot(41).getItem().isEmpty()) button = 5;
+        else return;
 
         // 9-44: main inventory and hotbar
         for (int i = 9; i <= 44; i++) {
@@ -38,9 +43,8 @@ public abstract class InventoryScreenMixin extends AbstractContainerScreen<Inven
             double x = (leftPos + slot.x + 8) * (double) window.getScreenWidth() / window.getGuiScaledWidth();
             double y = (topPos + slot.y + 8) * (double) window.getScreenHeight() / window.getGuiScaledHeight();
             GLFW.glfwSetCursorPos(window.handle(), x, y);
-            // button 40 = swap with offhand (same as pressing F)
             minecraft.gameMode.handleInventoryMouseClick(
-                    menu.containerId, i, 40, ClickType.SWAP, minecraft.player);
+                    menu.containerId, i, button, ClickType.SWAP, minecraft.player);
             return;
         }
     }
